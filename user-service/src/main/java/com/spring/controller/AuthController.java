@@ -111,7 +111,7 @@ public class AuthController {
     
     
     @GetMapping("/{id}")
-    public User getUserById(@PathVariable Long id) {
+    public User getUserById(@PathVariable String id) {
         return userRepository.findById(id.toString())
                 .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
     }
@@ -124,6 +124,17 @@ public class AuthController {
     	}
     	return ResponseEntity.ok("Logged out successfully");   	
     }
+    
+    @GetMapping("/by-username/{username}")
+    public Optional<User> getUserByUsername(@PathVariable String username) {
+        return userRepository.findByUsername(username);
+    }
+    
+    
+
+    
+    
+
     
     
 }
